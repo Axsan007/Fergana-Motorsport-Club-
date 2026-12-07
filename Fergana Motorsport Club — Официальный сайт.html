@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fergana Motorsport Club | Driven by passion. United by motorsport.</title>
+
+  <!-- Google Fonts: Chakra Petch (гоночные заголовки), Oswald (акценты), Inter (основной текст) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Inter:wght@300;400;500;600;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            racing: ['"Chakra Petch"', 'sans-serif'],
+            display: ['"Oswald"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+          },
+          colors: {
+            fmc: {
+              black: '#070709',
+              carbon: '#0E0F13',
+              panel: '#14161D',
+              border: '#232632',
+              red: '#E10600',
+              redHover: '#FF1E17',
+              silver: '#E2E8F0',
+              muted: '#8B92A5'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Базовые настройки и тёмная карбоновая эстетика */
+    body {
+      background-color: #070709;
+      color: #F3F4F6;
+      overflow-x: hidden;
+    }
+
+    /* Текстура карбонового волокна */
+    .bg-carbon {
+      background-color: #090A0D;
+      background-image: 
+        radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0),
+        radial-gradient(rgba(225, 6, 0, 0.04) 1px, #090A0D 0);
+      background-size: 20px 20px;
+      background-position: 0 0, 10px 10px;
+    }
+
+    /* Гоночная диагональная разметка (кербы / поребрики трассы) */
+    .racing-stripe {
+      background: repeating-linear-gradient(
+        -45deg,
+        #E10600,
+        #E10600 12px,
+        #ffffff 12px,
+        #ffffff 24px
+      );
+    }
+
+    /* Скошенный угол в стиле автоспортивной телеметрии */
+    .clip-telemetry {
+      clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+    }
+
+    .clip-badge {
+      clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+    }
+
+    /* Анимация пульсирующей линии телеметрии */
+    @keyframes telemetryPulse {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+    .telemetry-glow {
+      animation: telemetryPulse 3s infinite ease-in-out;
+    }
+
+    /* Кастомный скроллбар */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070709;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #232632;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #E10600;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-fmc-red selection:text-white">
+
+  <!-- ==================== ВСПЛЫВАЮЩЕЕ УВЕДОМЛЕНИЕ (TOAST) ==================== -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-fmc-panel border-l-4 border-fmc-red text-white px-5 py-3.5 rounded-lg shadow-2xl flex items-center gap-3">
+      <span class="w-2.5 h-2.5 rounded-full bg-fmc-red animate-ping"></span>
+      <span id="toast-message" class="text-sm font-medium">Скопировано в буфер обмена</span>
+    </div>
+  </div>
+
+  <!-- ==================== ШАПКА НАВИГАЦИИ (STICKY HEADER) ==================== -->
+  <header class="sticky top-0 z-40 bg-fmc-black/90 backdrop-blur-md border-b border-fmc-border">
+    <!-- Верхняя микро-полоса телеметрии -->
+    <div class="bg-fmc-carbon border-b border-white/5 hidden sm:block">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex items-center justify-between text-xs text-fmc-muted">
+        <div class="flex items-center gap-4">
+          <span class="flex items-center gap-1.5 text-white font-medium">
+            <span class="w-2 h-2 rounded-full bg-fmc-red"></span>
+            FERGANA • UZBEKISTAN
+          </span>
+          <span class="hidden md:inline text-white/30">|</span>
+          <span class="hidden md:inline italic">Driven by passion. United by motorsport.</span>
+        </div>
+        <div class="flex items-center gap-5">
+          <a href="tel:+998996084116" class="hover:text-white transition-colors font-medium">+998 99 608-41-16</a>
+          <a href="tel:+998908074116" class="hover:text-white transition-colors font-medium">+998 90 807-41-16</a>
+          <a href="https://instagram.com/Fost_eb" target="_blank" rel="noopener noreferrer" class="text-fmc-red hover:text-white transition-colors font-semibold">@Fost_eb</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Основная панель навигации -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Логотип FE + Название клуба -->
+        <a href="#top" class="flex items-center gap-3.5 group">
+          <div class="bg-black border border-white/15 group-hover:border-fmc-red/70 transition-colors p-2 rounded-lg shadow-lg">
+            <!-- Точный векторный логотип FE с шашечным флагом -->
+            <svg class="h-7 sm:h-8 w-auto" viewBox="0 0 250 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Fergana Motorsport Club Logo">
+              <!-- Буква F (жирный наклонный автоспортивный шрифт) -->
+              <path d="M22 14H82L78 26H36L33 35H70L66 46H29L23 62H8L22 14Z" fill="#FFFFFF"/>
+              <!-- Буква E с динамическим нижним срезом -->
+              <path d="M90 14H152L148 26H104L101 34H141L137 45H97L94 52H132L123 62H76L90 14Z" fill="#FFFFFF"/>
+              <!-- Диагональный штрих перехода к флагу -->
+              <path d="M137 51L146 43L141 62H130L137 51Z" fill="#FFFFFF"/>
+              <!-- Шашечный гоночный флаг (верхний ряд) -->
+              <path d="M156 26H179L175 38H152L156 26Z" fill="#FFFFFF"/>
+              <path d="M198 14H221L217 26H194L198 14Z" fill="#FFFFFF"/>
+              <!-- Шашечный гоночный флаг (средний ряд) -->
+              <path d="M175 38H198L194 50H171L175 38Z" fill="#FFFFFF"/>
+              <path d="M217 26H240L236 38H213L217 26Z" fill="#FFFFFF"/>
+              <!-- Шашечный гоночный флаг (нижний ряд) -->
+              <path d="M152 50H175L171 62H148L152 50Z" fill="#FFFFFF"/>
+              <path d="M194 38H217L213 50H190L194 38Z" fill="#FFFFFF"/>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-racing font-bold text-base sm:text-lg tracking-wider text-white leading-none">FERGANA</span>
+            <span class="font-racing font-semibold text-[11px] sm:text-xs tracking-[0.2em] text-fmc-red mt-0.5">MOTORSPORT CLUB</span>
+          </div>
+        </a>
+
+        <!-- Десктопное меню -->
+        <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-gray-300">
+          <a href="#about" class="hover:text-white transition-colors">О клубе</a>
+          <a href="#karting" class="hover:text-white transition-colors">Картинг и классы</a>
+          <a href="#roster" class="hover:text-white transition-colors">Состав и руководство</a>
+          <a href="#calendar" class="hover:text-white transition-colors">Этапы и сборы</a>
+          <a href="#contacts" class="hover:text-white transition-colors">Контакты</a>
+        </nav>
+
+        <!-- Кнопка CTA + Бургер-меню -->
+        <div class="flex items-center gap-3">
+          <a href="#join" class="hidden sm:inline-flex items-center gap-2 bg-fmc-red hover:bg-fmc-redHover text-white font-racing font-bold text-xs sm:text-sm uppercase tracking-wider px-5 py-2.5 rounded-lg transition-all shadow-lg shadow-fmc-red/25">
+            <span>Записаться</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+            </svg>
+          </a>
+
+          <!-- Кнопка мобильного меню -->
+          <button id="mobile-menu-btn" type="button" class="lg:hidden p-2.5 rounded-lg bg-fmc-panel border border-fmc-border text-gray-300 hover:text-white" aria-label="Открыть меню">
+            <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+            <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Выпадающее мобильное меню -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-fmc-carbon border-b border-fmc-border px-4 pt-3 pb-6 space-y-3">
+      <a href="#about" class="mobile-link block py-2.5 px-3 rounded-lg hover:bg-fmc-panel text-gray-200 font-medium">О клубе</a>
+      <a href="#karting" class="mobile-link block py-2.5 px-3 rounded-lg hover:bg-fmc-panel text-gray-200 font-medium">Картинг и классы</a>
+      <a href="#roster" class="mobile-link block py-2.5 px-3 rounded-lg hover:bg-fmc-panel text-gray-200 font-medium">Состав и руководство</a>
+      <a href="#calendar" class="mobile-link block py-2.5 px-3 rounded-lg hover:bg-fmc-panel text-gray-200 font-medium">Этапы и сборы</a>
+      <a href="#contacts" class="mobile-link block py-2.5 px-3 rounded-lg hover:bg-fmc-panel text-gray-200 font-medium">Контакты</a>
+      <div class="pt-2 border-t border-fmc-border flex flex-col gap-2.5">
+        <a href="#join" class="mobile-link w-full text-center bg-fmc-red text-white font-racing font-bold uppercase tracking-wider py-3 rounded-lg">Записаться на тренировку</a>
+        <div class="grid grid-cols-2 gap-2 text-center text-xs">
+          <a href="tel:+998996084116" class="py-2.5 bg-fmc-panel rounded-lg border border-fmc-border text-white font-semibold">+998 99 608-41-16</a>
+          <a href="tel:+998908074116" class="py-2.5 bg-fmc-panel rounded-lg border border-fmc-border text-white font-semibold">+998 90 807-41-16</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="top" class="relative min-h-[90vh] flex items-center bg-carbon overflow-hidden border-b border-fmc-border">
+    <!-- Декоративная сетка и красное свечение -->
+    <div class="absolute inset-0 pointer-events-none">
+      <div class="absolute -top-32 -right-32 w-[520px] h-[520px] bg-fmc-red/15 rounded-full blur-[130px]"></div>
+      <div class="absolute bottom-0 left-0 w-full h-1.5 racing-stripe opacity-80"></div>
+      <!-- Декоративные линии траектории трассы (SVG) -->
+      <svg class="absolute right-0 top-1/2 -translate-y-1/2 w-full max-w-4xl opacity-20" viewBox="0 0 900 500" fill="none">
+        <path d="M920 60 C 650 60, 580 220, 380 220 C 180 220, 140 420, -40 420" stroke="#E10600" stroke-width="3" stroke-dasharray="12 10"/>
+        <path d="M920 90 C 670 90, 600 250, 400 250 C 200 250, 160 450, -40 450" stroke="#FFFFFF" stroke-width="1.5"/>
+        <circle cx="380" cy="220" r="8" fill="#E10600"/>
+        <circle cx="620" cy="145" r="5" fill="#FFFFFF"/>
+      </svg>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 w-full">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <!-- Левая колонка: Текст и призыв к действию -->
+        <div class="lg:col-span-7 space-y-7">
+          <div class="inline-flex items-center gap-2.5 bg-fmc-panel border border-fmc-border px-4 py-1.5 rounded-full">
+            <span class="w-2 h-2 rounded-full bg-fmc-red telemetry-glow"></span>
+            <span class="text-xs font-racing uppercase tracking-widest text-gray-300">Официальный автоспортивный клуб • Фергана</span>
+          </div>
+
+          <h1 class="font-racing font-bold text-4xl sm:text-6xl lg:text-7xl uppercase tracking-tight leading-[0.95] text-white">
+            FERGANA <br />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-200 to-gray-500">MOTORSPORT</span> <br />
+            <span class="text-fmc-red">CLUB</span>
+          </h1>
+
+          <div class="border-l-4 border-fmc-red pl-4 sm:pl-5 space-y-1">
+            <p class="font-racing italic text-xl sm:text-2xl text-white tracking-wide">
+              «Driven by passion. United by motorsport.»
+            </p>
+            <p class="text-sm sm:text-base text-fmc-muted">
+              Движимые страстью. Объединённые автоспортом. Профессиональная школа картинга и автоспортивное сообщество Ферганской долины.
+            </p>
+          </div>
+
+          <!-- Кнопки действий -->
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#join" class="inline-flex items-center justify-center gap-3 bg-fmc-red hover:bg-fmc-redHover text-white font-racing font-bold uppercase tracking-wider text-sm sm:text-base px-7 py-4 rounded-xl transition-all shadow-xl shadow-fmc-red/30">
+              <span>Записаться на заезд / в клуб</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+              </svg>
+            </a>
+            <a href="#roster" class="inline-flex items-center justify-center gap-2.5 bg-fmc-panel hover:bg-white/10 text-white border border-fmc-border font-racing font-semibold uppercase tracking-wider text-sm sm:text-base px-7 py-4 rounded-xl transition-all">
+              <span>Состав пилотов</span>
+            </a>
+          </div>
+
+          <!-- Ключевые показатели -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-fmc-border/80">
+            <div>
+              <div class="font-racing font-bold text-2xl sm:text-3xl text-white">KARTING</div>
+              <div class="text-xs sm:text-sm text-fmc-muted">Основной профиль: Cadet, Junior 4T, Senior 4T</div>
+            </div>
+            <div>
+              <div class="font-racing font-bold text-2xl sm:text-3xl text-fmc-red">PRO TEAM</div>
+              <div class="text-xs sm:text-sm text-fmc-muted">Действующие пилоты и тренерский штаб</div>
+            </div>
+            <div>
+              <div class="font-racing font-bold text-2xl sm:text-3xl text-white">UZB / FER</div>
+              <div class="text-xs sm:text-sm text-fmc-muted">Выезды на этапы и развитие автоспорта</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Правая колонка: Фирменная карточка-эмблема FE + Телеметрия -->
+        <div class="lg:col-span-5">
+          <div class="relative bg-fmc-panel border border-fmc-border rounded-2xl p-6 sm:p-8 shadow-2xl clip-telemetry">
+            <!-- Верхняя строка телеметрии -->
+            <div class="flex items-center justify-between text-xs font-racing text-fmc-muted border-b border-fmc-border pb-4 mb-6">
+              <span class="flex items-center gap-2 text-white">
+                <span class="w-2 h-2 bg-fmc-red rounded-full"></span>
+                TEAM TELEMETRY // FMC-01
+              </span>
+              <span class="text-fmc-red font-bold">SECTOR 1 • ACTIVE</span>
+            </div>
+
+            <!-- Крупный логотип клуба на чёрном фоне -->
+            <div class="bg-black border border-white/10 rounded-xl p-8 sm:p-10 flex flex-col items-center justify-center shadow-inner relative overflow-hidden">
+              <div class="absolute inset-0 bg-gradient-to-tr from-fmc-red/10 via-transparent to-white/5 pointer-events-none"></div>
+              <svg class="w-full max-w-[260px] h-auto relative z-10" viewBox="0 0 250 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M22 14H82L78 26H36L33 35H70L66 46H29L23 62H8L22 14Z" fill="#FFFFFF"/>
+                <path d="M90 14H152L148 26H104L101 34H141L137 45H97L94 52H132L123 62H76L90 14Z" fill="#FFFFFF"/>
+                <path d="M137 51L146 43L141 62H130L137 51Z" fill="#FFFFFF"/>
+                <path d="M156 26H179L175 38H152L156 26Z" fill="#FFFFFF"/>
+                <path d="M198 14H221L217 26H194L198 14Z" fill="#FFFFFF"/>
+                <path d="M175 38H198L194 50H171L175 38Z" fill="#FFFFFF"/>
+                <path d="M217 26H240L236 38H213L217 26Z" fill="#FFFFFF"/>
+                <path d="M152 50H175L171 62H148L152 50Z" fill="#FFFFFF"/>
+                <path d="M194 38H217L213 50H190L194 38Z" fill="#FFFFFF"/>
+              </svg>
+              <span class="mt-4 font-racing text-xs tracking-[0.35em] text-gray-400 uppercase">Fergana Motorsport Club</span>
+            </div>
+
+            <!-- Мини-карточка руководства и связи -->
+            <div class="mt-6 space-y-3">
+              <div class="flex items-center justify-between bg-fmc-carbon p-3.5 rounded-xl border border-fmc-border">
+                <div>
+                  <div class="text-[11px] uppercase tracking-wider text-fmc-muted">Руководитель клуба</div>
+                  <div class="font-racing font-bold text-white text-base">Karimov Ahsanali</div>
+                </div>
+                <span class="px-3 py-1 bg-fmc-red/15 border border-fmc-red/40 text-fmc-red font-racing text-xs font-bold rounded-md">
+                  HEAD OF FMC
+                </span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <a href="tel:+998996084116" class="flex items-center justify-center gap-2 bg-fmc-carbon hover:bg-white/5 border border-fmc-border p-3 rounded-xl text-xs sm:text-sm font-semibold text-white transition-colors">
+                  <svg class="w-4 h-4 text-fmc-red shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                  </svg>
+                  <span>99 608-41-16</span>
+                </a>
+                <a href="https://instagram.com/Fost_eb" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 bg-fmc-carbon hover:bg-white/5 border border-fmc-border p-3 rounded-xl text-xs sm:text-sm font-semibold text-white transition-colors">
+                  <svg class="w-4 h-4 text-fmc-red shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                  </svg>
+                  <span>@Fost_eb</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== О КЛУБЕ И ПРИОРИТЕТ КАРТИНГА ==================== -->
+  <section id="about" class="py-20 sm:py-24 bg-fmc-black border-b border-fmc-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+        <div>
+          <span class="font-racing text-fmc-red font-bold uppercase tracking-widest text-xs sm:text-sm">// О КЛУБЕ И МИССИИ</span>
+          <h2 class="font-racing font-bold text-3xl sm:text-5xl uppercase text-white mt-2">
+            Школа скорости <span class="text-fmc-red">Ферганы</span>
+          </h2>
+        </div>
+        <p class="text-fmc-muted max-w-xl text-sm sm:text-base">
+          Fergana Motorsport Club объединяет молодых и опытных пилотов, развивая культуру профессионального автоспорта в регионе — от первых кругов в картинге до республиканских стартов.
+        </p>
+      </div>
+
+      <!-- Три ключевые опоры клуба -->
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-fmc-panel border border-fmc-border hover:border-fmc-red/60 transition-all p-7 rounded-2xl relative group">
+          <div class="w-12 h-12 rounded-xl bg-fmc-red/15 border border-fmc-red/30 flex items-center justify-center text-fmc-red mb-5 group-hover:bg-fmc-red group-hover:text-white transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+          </div>
+          <h3 class="font-racing font-bold text-xl uppercase text-white mb-2.5">Приоритет — Картинг</h3>
+          <p class="text-sm text-fmc-muted leading-relaxed">
+            Картинг — фундамент любого гонщика. Мы готовим пилотов в категориях <strong class="text-white">Cadet, Junior 4T и Senior 4T</strong>, ставя правильную посадку, работу с торможением и идеальные траектории.
+          </p>
+        </div>
+
+        <div class="bg-fmc-panel border border-fmc-border hover:border-fmc-red/60 transition-all p-7 rounded-2xl relative group">
+          <div class="w-12 h-12 rounded-xl bg-fmc-red/15 border border-fmc-red/30 flex items-center justify-center text-fmc-red mb-5 group-hover:bg-fmc-red group-hover:text-white transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+            </svg>
+          </div>
+          <h3 class="font-racing font-bold text-xl uppercase text-white mb-2.5">Телеметрия и разбор заездов</h3>
+          <p class="text-sm text-fmc-muted leading-relaxed">
+            Каждая тренировка сопровождается анализом времени круга по секторам, точками входа в апекс, настройкой давления в шинах и развесовки шасси под конкретный трек.
+          </p>
+        </div>
+
+        <div class="bg-fmc-panel border border-fmc-border hover:border-fmc-red/60 transition-all p-7 rounded-2xl relative group">
+          <div class="w-12 h-12 rounded-xl bg-fmc-red/15 border border-fmc-red/30 flex items-center justify-center text-fmc-red mb-5 group-hover:bg-fmc-red group-hover:text-white transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+          </div>
+          <h3 class="font-racing font-bold text-xl uppercase text-white mb-2.5">Командный дух и старты</h3>
+          <p class="text-sm text-fmc-muted leading-relaxed">
+            Участие в официальных соревнованиях, клубных чемпионатах, технических брифингах и выездных сборах. Вместе мы представляем Фергану на гоночной арене.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== КАРТИНГ И ДИСЦИПЛИНЫ ==================== -->
+  <section id="karting" class="py-20 sm:py-24 bg-carbon border-b border-fmc-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-12">
+        <span class="font-racing text-fmc-red font-bold uppercase tracking-widest text-xs sm:text-sm">// ГОНОЧНЫЕ КАТЕГОРИИ</span>
+        <h2 class="font-racing font-bold text-3xl sm:text-5xl uppercase text-white mt-2">
+          Картинг-направления <span class="text-fmc-red">FMC</span>
+        </h2>
+        <p class="text-fmc-muted mt-3 max-w-2xl text-sm sm:text-base">
+          Основной акцент клуба сделан на спортивном и тренировочном картинге. Выберите подходящий класс в зависимости от возраста и гоночного опыта.
+        </p>
+      </div>
+
+      <!-- 3 главных класса картинга клуба -->
+      <div class="grid lg:grid-cols-3 gap-6 mb-12">
+        <!-- Класс Cadet -->
+        <div class="bg-fmc-panel border border-fmc-border rounded-2xl p-6 sm:p-8 flex flex-col justify-between hover:border-white/30 transition-all">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="bg-white/10 text-white font-racing font-bold text-xs px-3 py-1 rounded uppercase tracking-wider">Класс 01</span>
+              <span class="text-fmc-red font-racing font-bold text-sm">ЮНИОРСКИЙ СТАРТ</span>
+            </div>
+            <h3 class="font-racing font-bold text-3xl text-white uppercase mb-3">CADET</h3>
+            <p class="text-sm text-fmc-muted leading-relaxed mb-6">
+              Базовый гоночный класс для юных пилотов. Отработка чувства габаритов карта, плавности руления, обгонов и дисциплины на трассе под контролем наставников.
+            </p>
+            <ul class="space-y-2.5 text-xs sm:text-sm text-gray-300 border-t border-fmc-border pt-4">
+              <li class="flex justify-between"><span class="text-fmc-muted">Шасси:</span><span class="font-semibold">Облегчённая база 950 мм</span></li>
+              <li class="flex justify-between"><span class="text-fmc-muted">Фокус:</span><span class="font-semibold">Траектории и безопасность</span></li>
+              <li class="flex justify-between"><span class="text-fmc-muted">Пилот в FMC:</span><span class="text-fmc-red font-semibold">Adhmajonov A.</span></li>
+            </ul>
+          </div>
+          <a href="#join" onclick="selectCategory('Cadet')" class="mt-6 w-full text-center py-3 rounded-xl bg-fmc-carbon hover:bg-fmc-red border border-fmc-border hover:border-fmc-red text-white font-racing font-bold text-xs uppercase tracking-wider transition-colors">
+            Записаться в класс Cadet
+          </a>
+        </div>
+
+        <!-- Класс Junior 4T -->
+        <div class="bg-fmc-panel border-2 border-fmc-red rounded-2xl p-6 sm:p-8 flex flex-col justify-between relative shadow-xl shadow-fmc-red/10">
+          <div class="absolute -top-3.5 right-6 bg-fmc-red text-white font-racing font-bold text-[11px] uppercase tracking-widest px-3.5 py-1 rounded-full">
+            Популярный класс
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="bg-fmc-red/20 text-fmc-red font-racing font-bold text-xs px-3 py-1 rounded uppercase tracking-wider">Класс 02</span>
+              <span class="text-white font-racing font-bold text-sm">4-ТАКТНЫЙ СПОРТ</span>
+            </div>
+            <h3 class="font-racing font-bold text-3xl text-white uppercase mb-3">JUNIOR 4T</h3>
+            <p class="text-sm text-fmc-muted leading-relaxed mb-6">
+              Динамичный четырёхтактный класс с высокой плотностью борьбы. Равные технические возможности моторов выводят на первый план мастерство пилота и тактику обгонов.
+            </p>
+            <ul class="space-y-2.5 text-xs sm:text-sm text-gray-300 border-t border-fmc-border pt-4">
+              <li class="flex justify-between"><span class="text-fmc-muted">Силовая установка:</span><span class="font-semibold">4T Racing Engine</span></li>
+              <li class="flex justify-between"><span class="text-fmc-muted">Фокус:</span><span class="font-semibold">Темп, слипстрим, телеметрия</span></li>
+              <li class="flex justify-between"><span class="text-fmc-muted">Пилоты в FMC:</span><span class="text-fmc-red font-semibold">Mirjamolov M., Nodirbekov M.</span></li>
+            </ul>
+          </div>
+          <a href="#join" onclick="selectCategory('Junior 4T')" class="mt-6 w-full text-center py-3 rounded-xl bg-fmc-red hover:bg-fmc-redHover text-white font-racing font-bold text-xs uppercase tracking-wider transition-colors">
+            Записаться в класс Junior 4T
+          </a>
+        </div>
+
+        <!-- Класс Senior 4T -->
+        <div class="bg-fmc-panel border border-fmc-border rounded-2xl p-6 sm:p-8 flex flex-col justify-between hover:border-white/30 transition-all">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="bg-white/10 text-white font-racing font-bold text-xs px-3 py-1 rounded uppercase tracking-wider">Класс 03</span>
+              <span class="text-fmc-red font-racing font-bold text-sm">СТАРШИЙ ДИВИЗИОН</span>
+            </div>
+            <h3 class="font-racing font-bold text-3xl text-white uppercase mb-3">SENIOR 4T</h3>
+            <p class="text-sm text-fmc-muted leading-relaxed mb-6">
+              Взрослая категория с максимальными нагрузками и тонкой настройкой шасси. Борьба за тысячные доли секунды на каждом секторе трассы.
+            </p>
+            <ul class="space-y-2.5 text-xs sm:text-sm text-gray-300 border-t border-fmc-border pt-4">
+              <li class="flex justify-between"><span class="text-fmc-muted">Силовая установка:</span><span class="font-semibold">Senior 4T Pro</span></li>
+              <li class="flex justify-between"><span class="text-fmc-muted">Фокус:</span><span class="font-semibold">Гоночная стратегия и сет-ап</span></li>
+              <li class="flex justify-between"><span class="text-fmc-muted">Пилот в FMC:</span><span class="text-fmc-red font-semibold">Usmanov Y.</span></li>
+            </ul>
+          </div>
+          <a href="#join" onclick="selectCategory('Senior 4T')" class="mt-6 w-full text-center py-3 rounded-xl bg-fmc-carbon hover:bg-fmc-red border border-fmc-border hover:border-fmc-red text-white font-racing font-bold text-xs uppercase tracking-wider transition-colors">
+            Записаться в класс Senior 4T
+          </a>
+        </div>
+      </div>
+
+      <!-- Дополнительные дисциплины клуба -->
+      <div class="bg-fmc-panel/80 border border-fmc-border rounded-2xl p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <h4 class="font-racing font-bold text-lg sm:text-xl uppercase text-white">Другие направления автоспорта в FMC</h4>
+            <p class="text-xs sm:text-sm text-fmc-muted">Помимо картинга, клуб поддерживает развитие смежных дисциплин</p>
+          </div>
+          <span class="text-xs font-racing uppercase tracking-wider text-fmc-red">Motorsport Community</span>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="bg-fmc-black/70 border border-fmc-border p-4 rounded-xl">
+            <div class="font-racing font-bold text-white text-sm uppercase">Кольцевые гонки</div>
+            <div class="text-xs text-fmc-muted mt-1">Трек-дни и тайм-аттак</div>
+          </div>
+          <div class="bg-fmc-black/70 border border-fmc-border p-4 rounded-xl">
+            <div class="font-racing font-bold text-white text-sm uppercase">Автокросс и Багги</div>
+            <div class="text-xs text-fmc-muted mt-1">Грунтовые трассы и техника</div>
+          </div>
+          <div class="bg-fmc-black/70 border border-fmc-border p-4 rounded-xl">
+            <div class="font-racing font-bold text-white text-sm uppercase">Симрейсинг</div>
+            <div class="text-xs text-fmc-muted mt-1">Отработка трасс на симуляторе</div>
+          </div>
+          <div class="bg-fmc-black/70 border border-fmc-border p-4 rounded-xl">
+            <div class="font-racing font-bold text-white text-sm uppercase">Авто-мероприятия</div>
+            <div class="text-xs text-fmc-muted mt-1">Сборы и фестивали в Фергане</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== СОСТАВ КЛУБА И РУКОВОДСТВО ==================== -->
+  <section id="roster" class="py-20 sm:py-24 bg-fmc-black border-b border-fmc-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Заголовок раздела -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="font-racing text-fmc-red font-bold uppercase tracking-widest text-xs sm:text-sm">// ОФИЦИАЛЬНЫЙ РОСТЕР</span>
+          <h2 class="font-racing font-bold text-3xl sm:text-5xl uppercase text-white mt-2">
+            Состав <span class="text-fmc-red">клуба</span>
+          </h2>
+          <p class="text-fmc-muted mt-2 text-sm sm:text-base">
+            Действующий состав пилотов и руководство Fergana Motorsport Club.
+          </p>
+        </div>
+
+        <!-- Фильтр по классам картинга -->
+        <div class="flex flex-wrap gap-2" id="roster-filters">
+          <button type="button" data-filter="all" class="filter-btn active px-4 py-2 rounded-lg font-racing text-xs uppercase tracking-wider font-bold bg-fmc-red text-white transition-all">
+            Все пилоты (4)
+          </button>
+          <button type="button" data-filter="Cadet" class="filter-btn px-4 py-2 rounded-lg font-racing text-xs uppercase tracking-wider font-bold bg-fmc-panel text-gray-300 hover:text-white border border-fmc-border transition-all">
+            Cadet
+          </button>
+          <button type="button" data-filter="Junior 4T" class="filter-btn px-4 py-2 rounded-lg font-racing text-xs uppercase tracking-wider font-bold bg-fmc-panel text-gray-300 hover:text-white border border-fmc-border transition-all">
+            Junior 4T
+          </button>
+          <button type="button" data-filter="Senior 4T" class="filter-btn px-4 py-2 rounded-lg font-racing text-xs uppercase tracking-wider font-bold bg-fmc-panel text-gray-300 hover:text-white border border-fmc-border transition-all">
+            Senior 4T
+          </button>
+        </div>
+      </div>
+
+      <!-- Карточка Руководителя клуба -->
+      <div class="mb-10 bg-gradient-to-r from-fmc-panel via-fmc-panel to-fmc-red/10 border border-fmc-border rounded-2xl p-6 sm:p-8 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-fmc-red/10 rounded-full blur-2xl pointer-events-none"></div>
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="flex items-center gap-5">
+            <!-- Иконка / Аватар руководителя -->
+            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-black border-2 border-fmc-red flex items-center justify-center shrink-0 shadow-lg">
+              <span class="font-racing font-bold text-2xl sm:text-3xl text-white">KA</span>
+            </div>
+            <div>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded bg-fmc-red/20 text-fmc-red font-racing font-bold text-xs uppercase tracking-wider mb-2">
+                Руководитель клуба
+              </div>
+              <h3 class="font-racing font-bold text-2xl sm:text-3xl text-white tracking-wide">
+                Karimov Ahsanali
+              </h3>
+              <p class="text-sm text-fmc-muted mt-1">
+                Управление командой, организация тренировочного процесса, координация выездов на соревнования и развитие Fergana Motorsport Club.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap sm:flex-nowrap items-center gap-3 shrink-0">
+            <a href="tel:+998996084116" class="inline-flex items-center gap-2 bg-black hover:bg-fmc-red border border-fmc-border hover:border-fmc-red text-white font-racing font-bold text-xs uppercase tracking-wider px-5 py-3.5 rounded-xl transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+              </svg>
+              <span>Позвонить</span>
+            </a>
+            <a href="https://instagram.com/Fost_eb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-fmc-carbon hover:bg-white/10 border border-fmc-border text-white font-racing font-bold text-xs uppercase tracking-wider px-5 py-3.5 rounded-xl transition-colors">
+              <span>Instagram @Fost_eb</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Сетка действующих пилотов (4 пилота из официального состава) -->
+      <div id="pilots-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Пилот 1: Adhmajonov A. -->
+        <div class="pilot-card bg-fmc-panel border border-fmc-border hover:border-fmc-red transition-all rounded-2xl overflow-hidden group flex flex-col justify-between" data-class="Cadet">
+          <div>
+            <!-- Верхняя плашка номера и класса -->
+            <div class="bg-black px-5 py-4 border-b border-fmc-border flex items-center justify-between">
+              <span class="font-racing font-bold text-2xl text-white/30 group-hover:text-fmc-red transition-colors">#01</span>
+              <span class="bg-white/10 text-white font-racing font-bold text-xs px-3 py-1 rounded uppercase tracking-wider">Cadet</span>
+            </div>
+            <div class="p-6">
+              <!-- Стилизованный силуэт шлема пилота (SVG) -->
+              <div class="w-14 h-14 rounded-xl bg-fmc-carbon border border-fmc-border flex items-center justify-center mb-4 text-white group-hover:border-fmc-red/50 transition-colors">
+                <svg class="w-8 h-8 text-fmc-red" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 3a9 9 0 0 0-9 9v3a3 3 0 0 0 3 3h11a4 4 0 0 0 4-4v-2a9 9 0 0 0-9-9Z"/>
+                  <path d="M13 9h7.5l.5 3h-8a1.5 1.5 0 0 1 0-3Z" fill="currentColor" fill-opacity="0.25"/>
+                </svg>
+              </div>
+              <h4 class="font-racing font-bold text-xl text-white">Adhmajonov A.</h4>
+              <p class="text-xs text-fmc-red font-racing uppercase tracking-wider mt-1">Дисциплина: Картинг • Cadet</p>
+              <p class="text-xs text-fmc-muted mt-3 leading-relaxed">
+                Пилот юниорского зачёта Cadet. Активная работа над гоночной траекторией, точностью торможений и стабильностью темпа.
+              </p>
+            </div>
+          </div>
+          <div class="px-6 py-3.5 bg-fmc-carbon border-t border-fmc-border flex items-center justify-between text-xs">
+            <span class="text-fmc-muted">Статус:</span>
+            <span class="text-emerald-400 font-semibold flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> В основном составе
+            </span>
+          </div>
+        </div>
+
+        <!-- Пилот 2: Mirjamolov M. -->
+        <div class="pilot-card bg-fmc-panel border border-fmc-border hover:border-fmc-red transition-all rounded-2xl overflow-hidden group flex flex-col justify-between" data-class="Junior 4T">
+          <div>
+            <div class="bg-black px-5 py-4 border-b border-fmc-border flex items-center justify-between">
+              <span class="font-racing font-bold text-2xl text-white/30 group-hover:text-fmc-red transition-colors">#02</span>
+              <span class="bg-fmc-red/20 text-fmc-red font-racing font-bold text-xs px-3 py-1 rounded uppercase tracking-wider">Junior, 4T</span>
+            </div>
+            <div class="p-6">
+              <div class="w-14 h-14 rounded-xl bg-fmc-carbon border border-fmc-border flex items-center justify-center mb-4 text-white group-hover:border-fmc-red/50 transition-colors">
+                <svg class="w-8 h-8 text-fmc-red" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 3a9 9 0 0 0-9 9v3a3 3 0 0 0 3 3h11a4 4 0 0 0 4-4v-2a9 9 0 0 0-9-9Z"/>
+                  <path d="M13 9h7.5l.5 3h-8a1.5 1.5 0 0 1 0-3Z" fill="currentColor" fill-opacity="0.25"/>
+                </svg>
+              </div>
+              <h4 class="font-racing font-bold text-xl text-white">Mirjamolov M.</h4>
+              <p class="text-xs text-fmc-red font-racing uppercase tracking-wider mt-1">Дисциплина: Картинг • Junior, 4T</p>
+              <p class="text-xs text-fmc-muted mt-3 leading-relaxed">
+                Пилот четырёхтактного зачёта Junior 4T. Специализация — плотная контактная борьба и высокий квалификационный темп.
+              </p>
+            </div>
+          </div>
+          <div class="px-6 py-3.5 bg-fmc-carbon border-t border-fmc-border flex items-center justify-between text-xs">
+            <span class="text-fmc-muted">Статус:</span>
+            <span class="text-emerald-400 font-semibold flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> В основном составе
+            </span>
+          </div>
+        </div>
+
+        <!-- Пилот 3: Nodirbekov M. -->
+        <div class="pilot-card bg-fmc-panel border border-fmc-border hover:border-fmc-red transition-all rounded-2xl overflow-hidden group flex flex-col justify-between" data-class="Junior 4T">
+          <div>
+            <div class="bg-black px-5 py-4 border-b border-fmc-border flex items-center justify-between">
+              <span class="font-racing font-bold text-2xl text-white/30 group-hover:text-fmc-red transition-colors">#03</span>
+              <span class="bg-fmc-red/20 text-fmc-red font-racing font-bold text-xs px-3 py-1 rounded uppercase tracking-wider">Junior, 4T</span>
+            </div>
+            <div class="p-6">
+              <div class="w-14 h-14 rounded-xl bg-fmc-carbon border border-fmc-border flex items-center justify-center mb-4 text-white group-hover:border-fmc-red/50 transition-colors">
+                <svg class="w-8 h-8 text-fmc-red" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 3a9 9 0 0 0-9 9v3a3 3 0 0 0 3 3h11a4 4 0 0 0 4-4v-2a9 9 0 0 0-9-9Z"/>
+                  <path d="M13 9h7.5l.5 3h-8a1.5 1.5 0 0 1 0-3Z" fill="currentColor" fill-opacity="0.25"/>
+                </svg>
+              </div>
+              <h4 class="font-racing font-bold text-xl text-white">Nodirbekov M.</h4>
+              <p class="text-xs text-fmc-red font-racing uppercase tracking-wider mt-1">Дисциплина: Картинг • Junior, 4T</p>
+              <p class="text-xs text-fmc-muted mt-3 leading-relaxed">
+                Пилот категории Junior 4T. Отличается уверенным контролем на поздних торможениях и стабильным прохождением связок поворотов.
+              </p>
+            </div>
+          </div>
+          <div class="px-6 py-3.5 bg-fmc-carbon border-t border-fmc-border flex items-center justify-between text-xs">
+            <span class="text-fmc-muted">Статус:</span>
+            <span class="text-emerald-400 font-semibold flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> В основном составе
+            </span>
+          </div>
+        </div>
+
+        <!-- Пилот 4: Usmanov Y. -->
+        <div class="pilot-card bg-fmc-panel border border-fmc-border hover:border-fmc-red transition-all rounded-2xl overflow-hidden group flex flex-col justify-between" data-class="Senior 4T">
+          <div>
+            <div class="bg-black px-5 py-4 border-b border-fmc-border flex items-center justify-between">
+              <span class="font-racing font-bold text-2xl text-white/30 group-hover:text-fmc-red transition-colors">#04</span>
+              <span class="bg-white/10 text-white font-racing font-bold text-xs px-3 py-1 rounded uppercase tracking-wider">Senior, 4T</span>
+            </div>
+            <div class="p-6">
+              <div class="w-14 h-14 rounded-xl bg-fmc-carbon border border-fmc-border flex items-center justify-center mb-4 text-white group-hover:border-fmc-red/50 transition-colors">
+                <svg class="w-8 h-8 text-fmc-red" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 3a9 9 0 0 0-9 9v3a3 3 0 0 0 3 3h11a4 4 0 0 0 4-4v-2a9 9 0 0 0-9-9Z"/>
+                  <path d="M13 9h7.5l.5 3h-8a1.5 1.5 0 0 1 0-3Z" fill="currentColor" fill-opacity="0.25"/>
+                </svg>
+              </div>
+              <h4 class="font-racing font-bold text-xl text-white">Usmanov Y.</h4>
+              <p class="text-xs text-fmc-red font-racing uppercase tracking-wider mt-1">Дисциплина: Картинг • Senior, 4T</p>
+              <p class="text-xs text-fmc-muted mt-3 leading-relaxed">
+                Пилот старшего класса Senior 4T. Опыт выступлений в скоростных заездах, работа с настройками техники и гоночной тактикой.
+              </p>
+            </div>
+          </div>
+          <div class="px-6 py-3.5 bg-fmc-carbon border-t border-fmc-border flex items-center justify-between text-xs">
+            <span class="text-fmc-muted">Статус:</span>
+            <span class="text-emerald-400 font-semibold flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> В основном составе
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== РАСПИСАНИЕ ТРЕНИРОВОК И ЭТАПОВ ==================== -->
+  <section id="calendar" class="py-20 sm:py-24 bg-carbon border-b border-fmc-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-12">
+        <span class="font-racing text-fmc-red font-bold uppercase tracking-widest text-xs sm:text-sm">// ГРАФИК КЛУБА</span>
+        <h2 class="font-racing font-bold text-3xl sm:text-5xl uppercase text-white mt-2">
+          Тренировки и <span class="text-fmc-red">сборы FMC</span>
+        </h2>
+      </div>
+
+      <div class="space-y-4">
+        <!-- Событие 1 -->
+        <div class="bg-fmc-panel border border-fmc-border hover:border-fmc-red/50 transition-all rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex items-start sm:items-center gap-4 sm:gap-6">
+            <div class="bg-black border border-fmc-border rounded-xl px-4 py-3 text-center min-w-[90px]">
+              <div class="font-racing font-bold text-lg text-fmc-red">ЕЖЕНЕД.</div>
+              <div class="text-[11px] uppercase text-fmc-muted">Тренировки</div>
+            </div>
+            <div>
+              <span class="text-xs font-racing uppercase tracking-wider text-fmc-red">Картинг • Все классы</span>
+              <h3 class="font-racing font-bold text-lg sm:text-xl text-white">Клубные тренировочные сессии и замер телеметрии</h3>
+              <p class="text-xs sm:text-sm text-fmc-muted mt-1">Отработка стартов, квалификационных кругов и работы в трафике для классов Cadet, Junior 4T, Senior 4T.</p>
+            </div>
+          </div>
+          <a href="#join" class="shrink-0 inline-flex items-center justify-center px-5 py-3 rounded-xl bg-fmc-carbon hover:bg-fmc-red border border-fmc-border hover:border-fmc-red text-white font-racing font-bold text-xs uppercase tracking-wider transition-colors">
+            Записаться
+          </a>
+        </div>
+
+        <!-- Событие 2 -->
+        <div class="bg-fmc-panel border border-fmc-border hover:border-fmc-red/50 transition-all rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex items-start sm:items-center gap-4 sm:gap-6">
+            <div class="bg-black border border-fmc-border rounded-xl px-4 py-3 text-center min-w-[90px]">
+              <div class="font-racing font-bold text-lg text-white">НАБОР</div>
+              <div class="text-[11px] uppercase text-fmc-muted">Новички</div>
+            </div>
+            <div>
+              <span class="text-xs font-racing uppercase tracking-wider text-fmc-red">Просмотр пилотов</span>
+              <h3 class="font-racing font-bold text-lg sm:text-xl text-white">Вступительные заезды в Fergana Motorsport Club</h3>
+              <p class="text-xs sm:text-sm text-fmc-muted mt-1">Знакомство с руководством клуба, инструктаж по технике безопасности и тестовые сессии на трассе.</p>
+            </div>
+          </div>
+          <a href="#join" class="shrink-0 inline-flex items-center justify-center px-5 py-3 rounded-xl bg-fmc-carbon hover:bg-fmc-red border border-fmc-border hover:border-fmc-red text-white font-racing font-bold text-xs uppercase tracking-wider transition-colors">
+            Подать заявку
+          </a>
+        </div>
+
+        <!-- Событие 3 -->
+        <div class="bg-fmc-panel border border-fmc-border hover:border-fmc-red/50 transition-all rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex items-start sm:items-center gap-4 sm:gap-6">
+            <div class="bg-black border border-fmc-border rounded-xl px-4 py-3 text-center min-w-[90px]">
+              <div class="font-racing font-bold text-lg text-white">CUP</div>
+              <div class="text-[11px] uppercase text-fmc-muted">Этапы</div>
+            </div>
+            <div>
+              <span class="text-xs font-racing uppercase tracking-wider text-fmc-red">Соревнования</span>
+              <h3 class="font-racing font-bold text-lg sm:text-xl text-white">Выездные этапы и клубный кубок FMC</h3>
+              <p class="text-xs sm:text-sm text-fmc-muted mt-1">Подготовка техники и участие основного состава пилотов клуба в официальных стартах сезона.</p>
+            </div>
+          </div>
+          <a href="https://instagram.com/Fost_eb" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center justify-center px-5 py-3 rounded-xl bg-fmc-carbon hover:bg-white/10 border border-fmc-border text-white font-racing font-bold text-xs uppercase tracking-wider transition-colors">
+            Следить в Instagram
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ФОРМА ЗАПИСИ И КОНТАКТЫ ==================== -->
+  <section id="join" class="py-20 sm:py-24 bg-fmc-black">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-start">
+        
+        <!-- Левая часть: Форма заявки -->
+        <div class="lg:col-span-7 bg-fmc-panel border border-fmc-border rounded-2xl p-6 sm:p-10 shadow-2xl">
+          <span class="font-racing text-fmc-red font-bold uppercase tracking-widest text-xs sm:text-sm">// ВСТУПИТЬ В КОМАНДУ</span>
+          <h2 class="font-racing font-bold text-2xl sm:text-4xl uppercase text-white mt-2">
+            Запись на тренировку или в клуб
+          </h2>
+          <p class="text-sm text-fmc-muted mt-2 mb-8">
+            Оставьте контакты и выберите интересующий класс картинга — мы свяжемся с вами для согласования времени заезда.
+          </p>
+
+          <form id="club-form" class="space-y-5">
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label for="pilot-name" class="block text-xs font-racing uppercase tracking-wider text-gray-300 mb-2">Имя и фамилия *</label>
+                <input type="text" id="pilot-name" required placeholder="Например: Алишер Каримов" class="w-full bg-fmc-black border border-fmc-border focus:border-fmc-red rounded-xl px-4 py-3.5 text-sm text-white placeholder-gray-600 focus:outline-none transition-colors" />
+              </div>
+              <div>
+                <label for="pilot-phone" class="block text-xs font-racing uppercase tracking-wider text-gray-300 mb-2">Ваш номер телефона *</label>
+                <input type="tel" id="pilot-phone" required placeholder="+998 90 000-00-00" class="w-full bg-fmc-black border border-fmc-border focus:border-fmc-red rounded-xl px-4 py-3.5 text-sm text-white placeholder-gray-600 focus:outline-none transition-colors" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label for="pilot-category" class="block text-xs font-racing uppercase tracking-wider text-gray-300 mb-2">Класс / Направление</label>
+                <select id="pilot-category" class="w-full bg-fmc-black border border-fmc-border focus:border-fmc-red rounded-xl px-4 py-3.5 text-sm text-white focus:outline-none transition-colors">
+                  <option value="Cadet">Картинг — Cadet</option>
+                  <option value="Junior 4T" selected>Картинг — Junior 4T</option>
+                  <option value="Senior 4T">Картинг — Senior 4T</option>
+                  <option value="Пробный заезд">Пробная тренировка / Аренда карта</option>
+                  <option value="Сотрудничество">Сотрудничество / Спонсорство</option>
+                </select>
+              </div>
+              <div>
+                <label for="pilot-age" class="block text-xs font-racing uppercase tracking-wider text-gray-300 mb-2">Возраст пилота</label>
+                <input type="text" id="pilot-age" placeholder="Например: 15 лет" class="w-full bg-fmc-black border border-fmc-border focus:border-fmc-red rounded-xl px-4 py-3.5 text-sm text-white placeholder-gray-600 focus:outline-none transition-colors" />
+              </div>
+            </div>
+
+            <div>
+              <label for="pilot-note" class="block text-xs font-racing uppercase tracking-wider text-gray-300 mb-2">Комментарий или опыт в автоспорте</label>
+              <textarea id="pilot-note" rows="3" placeholder="Напишите, если уже есть опыт заездов или вопросы по экипировке..." class="w-full bg-fmc-black border border-fmc-border focus:border-fmc-red rounded-xl px-4 py-3.5 text-sm text-white placeholder-gray-600 focus:outline-none transition-colors"></textarea>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 pt-2">
+              <button type="submit" class="flex-1 bg-fmc-red hover:bg-fmc-redHover text-white font-racing font-bold uppercase tracking-wider text-sm py-4 px-6 rounded-xl transition-all shadow-lg shadow-fmc-red/25">
+                Отправить заявку в клуб
+              </button>
+              <button type="button" id="copy-application-btn" class="bg-fmc-carbon hover:bg-white/10 border border-fmc-border text-gray-200 font-racing font-bold uppercase tracking-wider text-xs py-4 px-5 rounded-xl transition-colors">
+                Скопировать анкету
+              </button>
+            </div>
+          </form>
+
+          <!-- Блок подтверждения после отправки формы -->
+          <div id="form-success" class="hidden mt-6 bg-emerald-950/50 border border-emerald-500/40 rounded-xl p-5">
+            <div class="flex items-start gap-3">
+              <svg class="w-6 h-6 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              <div>
+                <h4 class="font-racing font-bold text-white text-base">Заявка сформирована!</h4>
+                <p id="form-summary-text" class="text-xs sm:text-sm text-gray-300 mt-1"></p>
+                <div class="mt-3 flex flex-wrap gap-2">
+                  <a href="tel:+998996084116" class="text-xs bg-fmc-red text-white font-racing font-bold px-3.5 py-2 rounded-lg uppercase">Позвонить: 99 608-41-16</a>
+                  <a href="https://instagram.com/Fost_eb" target="_blank" rel="noopener noreferrer" class="text-xs bg-black border border-white/20 text-white font-racing font-bold px-3.5 py-2 rounded-lg uppercase">Написать в @Fost_eb</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Правая часть: Прямые контакты, телефоны и соцсети -->
+        <div id="contacts" class="lg:col-span-5 space-y-6">
+          <div class="bg-fmc-panel border border-fmc-border rounded-2xl p-6 sm:p-8">
+            <span class="font-racing text-fmc-red font-bold uppercase tracking-widest text-xs">// ПРЯМАЯ СВЯЗЬ</span>
+            <h3 class="font-racing font-bold text-2xl sm:text-3xl uppercase text-white mt-1 mb-6">
+              Контакты клуба
+            </h3>
+
+            <!-- Телефоны для связи -->
+            <div class="space-y-4">
+              <!-- Номер 1 -->
+              <div class="bg-fmc-black border border-fmc-border rounded-xl p-4 flex items-center justify-between gap-3">
+                <div>
+                  <div class="text-[11px] uppercase tracking-wider text-fmc-muted">Основной телефон (Uzmob / Uztelecom)</div>
+                  <a href="tel:+998996084116" class="font-racing font-bold text-xl sm:text-2xl text-white hover:text-fmc-red transition-colors">
+                    +998 99 608-41-16
+                  </a>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="copyText('+998 99 608-41-16', 'Номер 99-608-41-16 скопирован')" class="p-2.5 rounded-lg bg-fmc-panel hover:bg-white/10 border border-fmc-border text-gray-300 hover:text-white transition-colors" title="Скопировать номер">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                    </svg>
+                  </button>
+                  <a href="tel:+998996084116" class="p-2.5 rounded-lg bg-fmc-red hover:bg-fmc-redHover text-white transition-colors" title="Позвонить">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Номер 2 -->
+              <div class="bg-fmc-black border border-fmc-border rounded-xl p-4 flex items-center justify-between gap-3">
+                <div>
+                  <div class="text-[11px] uppercase tracking-wider text-fmc-muted">Дополнительный телефон (Beeline)</div>
+                  <a href="tel:+998908074116" class="font-racing font-bold text-xl sm:text-2xl text-white hover:text-fmc-red transition-colors">
+                    +998 90 807-41-16
+                  </a>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="copyText('+998 90 807-41-16', 'Номер 90 807 41 16 скопирован')" class="p-2.5 rounded-lg bg-fmc-panel hover:bg-white/10 border border-fmc-border text-gray-300 hover:text-white transition-colors" title="Скопировать номер">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                    </svg>
+                  </button>
+                  <a href="tel:+998908074116" class="p-2.5 rounded-lg bg-fmc-red hover:bg-fmc-redHover text-white transition-colors" title="Позвонить">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Социальные сети клуба -->
+            <div class="mt-6 pt-6 border-t border-fmc-border space-y-3">
+              <!-- Instagram @Fost_eb -->
+              <a href="https://instagram.com/Fost_eb" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between bg-gradient-to-r from-[#833ab4]/20 via-[#fd1d1d]/20 to-[#fcb045]/20 hover:from-[#833ab4]/30 hover:to-[#fcb045]/30 border border-white/15 p-4 rounded-xl transition-all group">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-10 h-10 rounded-lg bg-black flex items-center justify-center text-white">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="font-racing font-bold text-white text-sm">Instagram: @Fost_eb</div>
+                    <div class="text-xs text-gray-300">Фото и видео с заездов, связь в Direct</div>
+                  </div>
+                </div>
+                <svg class="w-5 h-5 text-white group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                </svg>
+              </a>
+
+              <!-- Telegram канал клуба -->
+              <div class="flex items-center justify-between bg-sky-500/10 border border-sky-500/25 p-4 rounded-xl">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-10 h-10 rounded-lg bg-sky-500/20 flex items-center justify-center text-sky-400">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="font-racing font-bold text-white text-sm">Telegram: Fergana Motorsport Club</div>
+                    <div class="text-xs text-gray-300">Новости клуба, результаты выступлений и анонсы</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Локация -->
+              <div class="flex items-center gap-3.5 bg-fmc-black border border-fmc-border p-4 rounded-xl">
+                <div class="w-10 h-10 rounded-lg bg-fmc-panel flex items-center justify-center text-fmc-red shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="font-racing font-bold text-white text-sm">Базирование клуба</div>
+                  <div class="text-xs text-fmc-muted">г. Фергана, Ферганская область, Узбекистан</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ПОДВАЛ (FOOTER) ==================== -->
+  <footer class="bg-black border-t border-fmc-border pt-12 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-fmc-border">
+        <div class="flex items-center gap-4">
+          <svg class="h-8 w-auto" viewBox="0 0 250 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22 14H82L78 26H36L33 35H70L66 46H29L23 62H8L22 14Z" fill="#FFFFFF"/>
+            <path d="M90 14H152L148 26H104L101 34H141L137 45H97L94 52H132L123 62H76L90 14Z" fill="#FFFFFF"/>
+            <path d="M137 51L146 43L141 62H130L137 51Z" fill="#FFFFFF"/>
+            <path d="M156 26H179L175 38H152L156 26Z" fill="#FFFFFF"/>
+            <path d="M198 14H221L217 26H194L198 14Z" fill="#FFFFFF"/>
+            <path d="M175 38H198L194 50H171L175 38Z" fill="#FFFFFF"/>
+            <path d="M217 26H240L236 38H213L217 26Z" fill="#FFFFFF"/>
+            <path d="M152 50H175L171 62H148L152 50Z" fill="#FFFFFF"/>
+            <path d="M194 38H217L213 50H190L194 38Z" fill="#FFFFFF"/>
+          </svg>
+          <div>
+            <div class="font-racing font-bold text-white tracking-wider">FERGANA MOTORSPORT CLUB</div>
+            <div class="text-xs italic text-fmc-muted">Driven by passion. United by motorsport.</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-6 text-xs sm:text-sm text-gray-400">
+          <a href="tel:+998996084116" class="hover:text-white transition-colors">+998 99 608-41-16</a>
+          <a href="tel:+998908074116" class="hover:text-white transition-colors">+998 90 807-41-16</a>
+          <a href="https://instagram.com/Fost_eb" target="_blank" rel="noopener noreferrer" class="text-fmc-red hover:text-white transition-colors font-semibold">@Fost_eb</a>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-fmc-muted">
+        <p>© 2026 Fergana Motorsport Club (FMC). Все права защищены.</p>
+        <p>Руководитель клуба: <span class="text-gray-300 font-medium">Karimov Ahsanali</span> • Фергана, Узбекистан</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== ИНТЕРАКТИВНАЯ ЛОГИКА (JAVASCRIPT) ==================== -->
+  <script>
+    // 1. Всплывающее уведомление (Toast)
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = message;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 3000);
+    }
+
+    // 2. Копирование текста в буфер обмена (надёжный метод через execCommand для iFrame)
+    function copyText(text, successMsg) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg || 'Скопировано в буфер обмена');
+      } catch (err) {
+        showToast('Не удалось скопировать');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // 3. Мобильное меню
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden', !isHidden);
+      iconClose.classList.toggle('hidden', isHidden);
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      });
+    });
+
+    // 4. Фильтрация пилотов по классам (Cadet, Junior 4T, Senior 4T)
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const pilotCards = document.querySelectorAll('.pilot-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Сброс активного стиля кнопок
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-fmc-red', 'text-white');
+          b.classList.add('bg-fmc-panel', 'text-gray-300', 'border', 'border-fmc-border');
+        });
+        // Установка активного стиля выбранной кнопке
+        btn.classList.remove('bg-fmc-panel', 'text-gray-300', 'border', 'border-fmc-border');
+        btn.classList.add('bg-fmc-red', 'text-white');
+
+        const selectedFilter = btn.getAttribute('data-filter');
+        pilotCards.forEach(card => {
+          const cardClass = card.getAttribute('data-class');
+          if (selectedFilter === 'all' || cardClass === selectedFilter) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // 5. Автовыбор категории в форме при клике из карточек классов
+    function selectCategory(categoryName) {
+      const selectEl = document.getElementById('pilot-category');
+      if (selectEl) {
+        selectEl.value = categoryName;
+      }
+    }
+
+    // 6. Обработка формы заявки и копирования анкеты
+    const clubForm = document.getElementById('club-form');
+    const formSuccess = document.getElementById('form-success');
+    const formSummaryText = document.getElementById('form-summary-text');
+    const copyApplicationBtn = document.getElementById('copy-application-btn');
+
+    function buildApplicationText() {
+      const name = document.getElementById('pilot-name').value.trim() || 'Не указано';
+      const phone = document.getElementById('pilot-phone').value.trim() || 'Не указан';
+      const category = document.getElementById('pilot-category').value;
+      const age = document.getElementById('pilot-age').value.trim() || 'Не указан';
+      const note = document.getElementById('pilot-note').value.trim() || 'Без комментариев';
+
+      return `Заявка в Fergana Motorsport Club:\n• Имя: ${name}\n• Телефон: ${phone}\n• Класс: ${category}\n• Возраст: ${age}\n• Комментарий: ${note}`;
+    }
+
+    clubForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const summary = buildApplicationText();
+      copyText(summary, 'Заявка принята и скопирована для отправки!');
+      formSummaryText.textContent = `Пилот: ${document.getElementById('pilot-name').value} • Класс: ${document.getElementById('pilot-category').value} • Тел: ${document.getElementById('pilot-phone').value}. Текст анкеты скопирован — вы можете сразу отправить его в Direct @Fost_eb или позвонить нам.`;
+      formSuccess.classList.remove('hidden');
+    });
+
+    copyApplicationBtn.addEventListener('click', () => {
+      const summary = buildApplicationText();
+      copyText(summary, 'Текст анкеты скопирован в буфер обмена');
+    });
+  </script>
+</body>
+</html>
